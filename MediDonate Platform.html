@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediDonate - Medicine Donation Platform</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #0891b2;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --light-bg: #f8fafc;
+            --border: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-collected {
+            background: #dbeafe;
+            color: #0c2d6b;
+        }
+
+        /* Dashboard Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .alert.active {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid var(--warning);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--light-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        tr:hover {
+            background: var(--light-bg);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">💊 MediDonate</div>
+            <ul class="nav-links">
+                <li><a onclick="switchSection('home')" class="nav-link active">Home</a></li>
+                <li><a onclick="switchSection('donate')" class="nav-link">Donate</a></li>
+                <li><a onclick="switchSection('request')" class="nav-link">Request</a></li>
+                <li><a onclick="switchSection('dashboard')" class="nav-link">Dashboard</a></li>
+                <li><a onclick="switchSection('enhancement')" class="nav-link">Bio-Enhance</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>🏥 Save Lives, Donate Medicines</h1>
+            <p>Connect unused medicines with those who need them most. Your donation can make a difference!</p>
+            <button class="btn btn-primary" onclick="switchSection('donate')" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Start Donating Now</button>
+        </div>
+
+        <div class="container">
+            <h2>Why Choose MediDonate?</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <h3>Safe & Verified</h3>
+                    <p>All medicines are verified by certified professionals before distribution</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Free Pickup</h3>
+                    <p>We collect medicines from your doorstep at no cost</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏘️</div>
+                    <h3>Community Impact</h3>
+                    <p>Help underprivileged communities get access to quality medicines</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your donation status from pickup to delivery</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Data Privacy</h3>
+                    <p>Your personal information is encrypted and secure</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎖️</div>
+                    <h3>Recognition</h3>
+                    <p>Get certificates and badges for your contributions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section id="donate" class="section">
+        <div class="container">
+            <h2>Donate Your Unused Medicines</h2>
+            <div id="donateAlert" class="alert"></div>
+
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <form id="donateForm">
+                    <div class="form-group">
+                        <label>Medicine Name *</label>
+                        <input type="text" id="medicineName" placeholder="e.g., Paracetamol, Aspirin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity *</label>
+                        <input type="number" id="quantity" min="1" placeholder="Number of tablets/bottles" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expiry Date *</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Condition *</label>
+                        <select id="condition" required>
+                            <option value="">Select condition</option>
+                            <option value="sealed">Sealed (Unopened)</option>
+                            <option value="partial">Partially Used</option>
+                            <option value="opened">Opened but Unused</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Any additional details..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Address *</label>
+                        <textarea id="donorAddress" placeholder="Complete address for pickup" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 0.8rem;">Submit Donation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Section -->
+    <section id="request" class="section">
+        <div class="container">
+            <h2>Request Medicines for Your NGO</h2>
+            <div id="requestAlert" class="alert"></div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="card">
+                    <h3>Browse Available Medicines</h3>
+                    <input type="text" id="searchMedicine" placeholder="Search medicines..." style="margin-bottom: 1rem;">
+                    <div id="medicineList"></div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Request Form</h3>
+                    <form id="requestForm">
+                        <div class="form-group">
+                            <label>NGO Name *</label>
+                            <input type="text" id="ngoName" placeholder="Your NGO name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Selected Medicine</label>
+                            <input type="text" id="selectedMedicine" placeholder="Click on a medicine to select" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantity Needed *</label>
+                            <input type="number" id="requestQuantity" min="1" placeholder="Quantity" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Delivery Address *</label>
+                            <textarea id="deliveryAddress" placeholder="Complete delivery address" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <h2>Your Dashboard</h2>
+
+            <div class="grid">
+                <div class="stat-card">
+                    <div class="stat-label">Donations Made</div>
+                    <div class="stat-number" id="donationCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Quantity Donated</div>
+                    <div class="stat-number" id="totalQuantity">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Requests Fulfilled</div>
+                    <div class="stat-number" id="requestCount">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Your Donations</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Quantity</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationTable">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-light);">No donations yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Your Requests</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Quantity</th>
+                                <th>NGO</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestTable">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-light);">No requests yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- enhancement -->
+    <section id="enhancement" class="section">
+        <div class="container">
+            <h2>🚀 Human Enhancement & Neuro-Health</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Vocal Biomarker Scanner</h3>
+                    <p>Donate medicines to unlock this AI scan! It detects early neural fatigue using your voice.</p>
+                    <div id="voiceStatus" style="margin: 1rem 0; font-weight: bold; color: var(--primary);">System Ready</div>
+                    <button class="btn btn-primary" id="startScanBtn" onclick="simulateVoiceScan()">Start 10s Voice Scan</button>
+                    <div id="scanResult" style="margin-top: 1rem; display: none;">
+                        <div class="stat-label">Cognitive Focus Score</div>
+                        <div class="stat-number" id="focusScore" style="font-size: 2.5rem; font-weight: bold; color: var(--primary);">--</div>
+                        <p id="healthAdvice" style="font-style: italic; color: var(--text-light);"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Login</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Register</h2>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select id="userType" required>
+                        <option value="">Select type</option>
+                        <option value="donor">Medicine Donor</option>
+                        <option value="ngo">NGO Representative</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MediDonate Platform | Saving Lives Through Medicine Donation</p>
+        <p>Contact: info@medidonate.org | Phone: +91-XXXXX-XXXXX</p>
+    </footer>
+
+    <script>
+        // Database simulation
+        let donations = [];
+        let requests = [];
+        let currentUser = null;
+        let medicineInventory = [
+            { id: 1, name: 'Paracetamol 500mg', quantity: 150, expiry: '2026-12-31', condition: 'sealed' },
+            { id: 2, name: 'Aspirin 100mg', quantity: 85, expiry: '2026-06-30', condition: 'sealed' },
+            { id: 3, name: 'Vitamin C 500mg', quantity: 200, expiry: '2027-03-31', condition: 'sealed' },
+            { id: 4, name: 'Ibuprofen 400mg', quantity: 120, expiry: '2026-09-30', condition: 'sealed' }
+        ];
+
+        // Navigation
+        function switchSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Alert function
+        function showAlert(message, type, alertId) {
+            const alert = document.getElementById(alertId);
+            alert.textContent = message;
+            alert.classList.remove('alert-success', 'alert-error', 'alert-warning');
+            alert.classList.add(`alert-${type}`, 'active');
+            setTimeout(() => alert.classList.remove('active'), 4000);
+        }
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = {
+                name: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                type: document.getElementById('userType').value,
+                password: document.getElementById('registerPassword').value
+            };
+            currentUser = user;
+            closeModal('registerModal');
+            showAlert(`Welcome ${user.name}! Registration successful.`, 'success', 'donateAlert');
+            document.getElementById('registerForm').reset();
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            currentUser = { email: document.getElementById('loginEmail').value };
+            closeModal('loginModal');
+            showAlert('Login successful!', 'success', 'donateAlert');
+            document.getElementById('loginForm').reset();
+        });
+
+        // Donate
+        document.getElementById('donateForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const donation = {
+                id: Date.now(),
+                medicine: document.getElementById('medicineName').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                expiry: document.getElementById('expiryDate').value,
+                condition: document.getElementById('condition').value,
+                date: new Date().toLocaleDateString(),
+                status: 'pending',
+                address: document.getElementById('donorAddress').value
+            };
+            donations.push(donation);
+            // Real cloud saving call
+            window.saveToCloud(donation);
+            medicineInventory.push({
+                id: donation.id,
+                name: donation.medicine,
+                quantity: donation.quantity,
+                expiry: donation.expiry,
+                condition: donation.condition
+            });
+            updateDashboard();
+            updateMedicineList();
+            showAlert('Donation submitted! Our team will contact you soon.', 'success', 'donateAlert');
+            document.getElementById('donateForm').reset();
+        });
+
+        // Request
+        document.getElementById('requestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const request = {
+                id: Date.now(),
+                medicine: document.getElementById('selectedMedicine').value,
+                quantity: parseInt(document.getElementById('requestQuantity').value),
+                ngo: document.getElementById('ngoName').value,
+                date: new Date().toLocaleDateString(),
+                status: 'pending',
+                address: document.getElementById('deliveryAddress').value
+            };
+            requests.push(request);
+            updateDashboard();
+            showAlert('Request submitted! We will process it soon.', 'success', 'requestAlert');
+            document.getElementById('requestForm').reset();
+            document.getElementById('selectedMedicine').value = '';
+        });
+
+        // Update medicine list
+        function updateMedicineList() {
+            const list = document.getElementById('medicineList');
+            list.innerHTML = medicineInventory.map(med => `
+                <div class="card" style="cursor: pointer; margin-bottom: 0.5rem;" onclick="selectMedicine('${med.name}')">
+                    <strong>${med.name}</strong><br>
+                    Available: ${med.quantity} | Expires: ${med.expiry}
+                </div>
+            `).join('');
+        }
+
+        // Select medicine
+        function selectMedicine(name) {
+            document.getElementById('selectedMedicine').value = name;
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            document.getElementById('donationCount').textContent = donations.length;
+            document.getElementById('totalQuantity').textContent = donations.reduce((sum, d) => sum + d.quantity, 0);
+            document.getElementById('requestCount').textContent = requests.filter(r => r.status === 'approved').length;
+
+            // Update donation table
+            const donationTable = document.getElementById('donationTable');
+            if (donations.length > 0) {
+                donationTable.innerHTML = donations.map(d => `
+                    <tr>
+                        <td>${d.medicine}</td>
+                        <td>${d.quantity}</td>
+                        <td>${d.expiry}</td>
+                        <td><span class="status-badge status-${d.status}">${d.status}</span></td>
+                        <td><button class="btn btn-sm btn-danger" onclick="removeDonation(${d.id})">Remove</button></td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update request table
+            const requestTable = document.getElementById('requestTable');
+            if (requests.length > 0) {
+                requestTable.innerHTML = requests.map(r => `
+                    <tr>
+                        <td>${r.medicine}</td>
+                        <td>${r.quantity}</td>
+                        <td>${r.ngo}</td>
+                        <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+                        <td><button class="btn btn-sm btn-primary" onclick="approveRequest(${r.id})">Approve</button></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Remove donation
+        function removeDonation(id) {
+            donations = donations.filter(d => d.id !== id);
+            updateDashboard();
+            showAlert('Donation removed.', 'warning', 'donateAlert');
+        }
+
+        // Approve request
+        function approveRequest(id) {
+            const request = requests.find(r => r.id === id);
+            if (request) {
+                request.status = 'approved';
+                updateDashboard();
+                showAlert('Request approved!', 'success', 'requestAlert');
+            }
+        }
+
+        // Search
+        document.getElementById('searchMedicine')?.addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const filtered = medicineInventory.filter(m => m.name.toLowerCase().includes(search));
+            const list = document.getElementById('medicineList');
+            list.innerHTML = filtered.map(med => `
+                <div class="card" style="cursor: pointer; margin-bottom: 0.5rem;" onclick="selectMedicine('${med.name}')">
+                    <strong>${med.name}</strong><br>
+                    Available: ${med.quantity} | Expires: ${med.expiry}
+                </div>
+            `).join('');
+        });
+        // Bio-Enhance Logic
+        function simulateVoiceScan() {
+            const btn = document.getElementById('startScanBtn');
+            const resultDiv = document.getElementById('scanResult');
+            const status = document.getElementById('voiceStatus');
+
+            btn.disabled = true;
+            status.textContent = "Analyzing Frequencies (Jitter/Shimmer)...";
+            
+            setTimeout(() => {
+                status.textContent = "Analysis Complete!";
+                resultDiv.style.display = "block";
+                
+                // Randomly generating health metrics for demo
+                const score = Math.floor(Math.random() * (98 - 85 + 1) + 85);
+                document.getElementById('focusScore').textContent = score + "%";
+                document.getElementById('healthAdvice').textContent = 
+                    score > 90 ? "Your neural readiness is peak. Perfect time for high-performance tasks!" : 
+                    "Slight fatigue detected. We recommend a short break to restore focus.";
+                btn.disabled = false;
+            }, 3000);
+        }
+
+        // Initialize
+        updateMedicineList();
+        updateDashboard();
+
+        // Close modals on outside click
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        }
+    </script>
+    <script type="module">
+  // Firebase functions import karna
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // Aapka specific Config (Jo screenshot mein dikh raha hai)
+  const firebaseConfig = {
+    apiKey: "AIzaSyAxFoCMoBmN-FfJ5W8gyrFMcNkQsQ8JpnU",
+    authDomain: "medidonate-real.firebaseapp.com",
+    projectId: "medidonate-real",
+    storageBucket: "medidonate-real.firebasestorage.app",
+    messagingSenderId: "101934719988",
+    appId: "1:101934719988:web:980b667220dce7022a0fa1",
+    measurementId: "G-0LGEP4YCQ0"
+  };
+
+  // Firebase connect karna
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Global function banana taaki donate button se data cloud mein jaye
+  window.saveToCloud = async function(donationData) {
+      try {
+          const docRef = await addDoc(collection(db, "donations"), donationData);
+          console.log("Real Data Saved! ID: ", docRef.id);
+          return true;
+      } catch (e) {
+          console.error("Error: ", e);
+          return false;
+      }
+  };
+</script>
+</body>
+</html>
